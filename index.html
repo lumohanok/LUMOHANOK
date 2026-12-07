@@ -1,0 +1,305 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMO HANOK | Traditional Korean Homes, Reimagined for America</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #F7F3EB;
+            --bg-darker: #EFE8DA;
+            --text-dark: #2C241E;
+            --accent-brown: #7A542E;
+            --border-gold: #B89B72;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            letter-spacing: 0.02em;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navigation */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(122, 84, 46, 0.2);
+            position: sticky;
+            top: 0;
+            background: rgba(247, 243, 235, 0.95);
+            z-index: 100;
+        }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--text-dark);
+        }
+        nav a {
+            margin-left: 2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--accent-brown); }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 10% 5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .lattice-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem auto;
+            color: var(--accent-brown);
+        }
+        .lattice-divider::before, .lattice-divider::after {
+            content: "";
+            height: 1px;
+            width: 80px;
+            background: var(--border-gold);
+            margin: 0 15px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.5rem;
+        }
+        .hero .tagline {
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent-brown);
+            margin-bottom: 2rem;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            color: #4A3F35;
+            max-width: 720px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--accent-brown);
+            color: #FFF;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: background 0.3s;
+        }
+        .btn:hover { background-color: var(--text-dark); }
+
+        /* Section Common */
+        section { padding: 5rem 8%; }
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-brown);
+            margin-bottom: 3.5rem;
+        }
+
+        /* Services */
+        .services-bg { background-color: var(--bg-darker); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: var(--bg-cream);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(184, 155, 114, 0.3);
+            text-align: center;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-brown);
+        }
+        .service-card p {
+            font-size: 0.92rem;
+            color: #4A3F35;
+            font-weight: 300;
+        }
+
+        /* Craftsmanship / Founder */
+        .about-box {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .founder-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+        .founder-role {
+            font-size: 0.9rem;
+            color: var(--accent-brown);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact & Serving Area */
+        .contact-bg {
+            background-color: var(--text-dark);
+            color: var(--bg-cream);
+            text-align: center;
+        }
+        .contact-bg .section-subtitle { color: var(--border-gold); }
+        .serving-areas {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 2.5rem;
+            color: var(--border-gold);
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+        .contact-info a:hover { color: var(--border-gold); }
+        footer {
+            background-color: #211B16;
+            color: #9E8F80;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; }
+            .contact-info { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LUMO HANOK</div>
+        <nav>
+            <a href="#about">Craftsmanship</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>LUMO HANOK</h1>
+        <div class="lattice-divider">❖</div>
+        <div class="tagline">Traditional Korean Homes, Reimagined for America</div>
+        <p>
+            Bringing centuries-old Korean architectural harmony and master craftsmanship to Michigan’s finest residences. From bespoke Hanok design to whole-home luxury remodeling, we create timeless living spaces built with precision and soul.
+        </p>
+        <a href="#contact" class="btn">Request a Consultation</a>
+    </div>
+
+    <section id="services" class="services-bg">
+        <h2 class="section-title">Our Expertise</h2>
+        <p class="section-subtitle">Bespoke Architectural & Remodeling Services</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Luxury Hanok Design</h3>
+                <p>Authentic Korean timber aesthetics, natural joinery, and serene spatial flow tailored to modern American living.</p>
+            </div>
+            <div class="service-card">
+                <h3>Custom Home Builder</h3>
+                <p>Ground-up custom residences engineered for Michigan’s climate while embodying architectural distinction.</p>
+            </div>
+            <div class="service-card">
+                <h3>Whole-Home Remodeling</h3>
+                <p>Comprehensive structural and interior transformations that elevate comfort, beauty, and property value.</p>
+            </div>
+            <div class="service-card">
+                <h3>Bathroom Remodeling</h3>
+                <p>Spa-inspired sanctuaries blending natural stone, warm wood accents, and modern luxury fixtures.</p>
+            </div>
+            <div class="service-card">
+                <h3>Custom Tile Installation</h3>
+                <p>Precision stonework, intricate mosaic patterns, and large-format porcelain installed to exacting standards.</p>
+            </div>
+            <div class="service-card">
+                <h3>Premium Finishes</h3>
+                <p>Handcrafted millwork, traditional lattice detailing, and high-end architectural surfaces that define excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-box">
+            <h2 class="section-title">The Master Craftsman</h2>
+            <p class="section-subtitle">Heritage Meets Modern Precision</p>
+            <h3 class="founder-title">Byungwoo Moon</h3>
+            <div class="founder-role">Founder | Master Hanok Craftsman</div>
+            <p style="font-weight: 300; color: #4A3F35;">
+                Every project at LUMO HANOK is guided by respect for natural materials, structural integrity, and artisanal detail. Whether integrating a tranquil Korean tea room into a contemporary estate or executing a full-scale luxury renovation, Byungwoo Moon personally oversees every stage to ensure enduring quality.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-bg">
+        <h2 class="section-title">Begin Your Project</h2>
+        <p class="section-subtitle">Proudly Serving Oakland County, Michigan</p>
+        <div class="serving-areas">
+            Troy &nbsp;•&nbsp; Birmingham &nbsp;•&nbsp; Bloomfield Hills
+        </div>
+        <div class="contact-info">
+
+📞 947-270-5385
+✉️ lumohanok@gmail.com
+
+Send an Email Inquiry
+© 2026 LUMO HANOK. All Rights Reserved. | Michigan, USA
+
+
+---
+
+### 3. 미국 현지 건축/리모델링 사업 런칭 시 체크포인트
+미국 미시간주(Oakland County 일대)에서 고객과 계약하고 웹사이트를 운영하실 때 함께 챙기시면 좋은 실무 요소들입니다.
+
+*   **미시간주 건축 면허 번호 기재:** 미시간주에서는 일정 금액(\$600 이상)의 주거용 건축·리모델링 공사를 위해 **Michigan Residential Builder License** 또는 **Maintenance & Alteration Contractor License**가 필수입니다. 면허를 취득하셨다면 웹사이트 하단(Footer)과 명함에 면허 번호(예: `MI Licensed Builder #...`)를 표기해야 현지 고객에게 법적 신뢰를 줄 수 있습니다.
+*   **시공 사진(Portfolio) 섹션 추가:** 럭셔리 리모델링 및 타일 시공 고객들은 실제 작업 사진(Before & After)을 가장 중요하게 봅니다. 추후 시공 사진이나 한옥 목구조 작업 사진이 준비되면 위 코드에 갤러리 섹션을 바로 추가할 수 있습니다.
+*   **Google Business Profile (구글 마이 비즈니스) 연동:** Troy, Birmingham, Bloomfield Hills 지역 고객들이 검색할 때 지도에 노출되도록 무료 구글 비즈니스 프로필을 등록하고 완성된 `.com` 웹사이트 주소를 연결하세요.
+
+<FollowUp>
+다음 단계로 어떤 부분을 도와드릴까요?
+
+* **로고 이미지(한옥 처마와 소나무 일러스트)를 추출**해 위 웹사이트 상단에 실제로 삽입하는 방법
+* 구매하실 **`lumohanok.com` 도메인을 GitHub Pages에 연결하는 구체적인 설정 방법**
+* 고객이 사이트에서 직접 견적 문의를 남길 수 있는 **무료 문의 폼(Contact Form) 코드 추가**
+</FollowUp>
