@@ -713,7 +713,7 @@
         </div>
 
         <div class="lead-form-container">
-            <form action="https://formspree.io/f/xoewjkna" method="POST">
+            <form id="contact-form" action="https://formspree.io/f/xoewjkna" method="POST">
                 <div class="inquiry-tabs">
                     <label class="tab-label">
                         <input type="radio" name="Inquiry_Type" value="Luxury Remodeling Consultation" checked onchange="updateServiceOptions('remodeling')">
@@ -786,10 +786,11 @@
                     </div>
                 </div>
 
-                <button type="submit" class="submit-btn">
+                <button type="submit" class="submit-btn" id="submit-btn">
                     <span data-lang="en">Request Free Consultation</span>
                     <span data-lang="kr">무료 상담 및 견적 신청하기</span>
                 </button>
+                <div id="form-status" style="display:none; margin-top:1.2rem; padding:1rem; background:#EFE8DA; border:1px solid #7A542E; color:#2C241E; text-align:center; font-weight:600;"></div>
             </form>
         </div>
     </section>
@@ -808,7 +809,7 @@
             <div id="lb-counter" class="lightbox-counter"></div>
         </div>
     </div>
-
+    
     <script>
         function setLang(lang) {
             if (lang === 'kr') {
@@ -904,6 +905,49 @@
             if (e.key === 'ArrowLeft') changeSlide(-1);
             if (e.key === 'ArrowRight') changeSlide(1);
         });
+                // 폼 제출 시 페이지 이동 없이 자동 초기화 및 완료 안내 표시
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const status = document.getElementById('form-status');
+                const btn = document.getElementById('submit-btn');
+                const isKr = document.body.classList.contains('lang-kr');
+                
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: 'POST',
+                        body: new FormData(contactForm),
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (response.ok) {
+                        contactForm.reset(); // 입력한 칸들 깨끗하게 비우기
+                        updateServiceOptions('remodeling'); // 탭 선택 초기화
+                        status.style.display = 'block';
+                        status.textContent = isKr 
+                            ? '✓ 상담 신청이 정상적으로 접수되었습니다. 대목장이 확인 후 빠른 시일 내에 연락드리겠습니다.' 
+                            : '✓ Thank you! Your inquiry has been received. Our Master Builder will contact you shortly.';
+                    } else {
+                        status.style.display = 'block';
+                        status.textContent = isKr 
+                            ? '전송 중 문제가 발생했습니다. 전화(947-270-5385)로 문의해 주세요.' 
+                            : 'Oops! There was a problem submitting your form. Please call us at 947-270-5385.';
+                    }
+                } catch (error) {
+                    status.style.display = 'block';
+                    status.textContent = isKr 
+                        ? '네트워크 오류가 발생했습니다. 다시 시도해 주세요.' 
+                        : 'Network error. Please try again.';
+                } finally {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                }
+            });
+        }
     </script>
 </body>
 
