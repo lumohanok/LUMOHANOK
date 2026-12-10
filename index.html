@@ -596,20 +596,20 @@
         </div>
 
         <div class="lead-form-container">
-            <form action="https://formspree.io/f/xoewjkna" method="POST">
+            <form action="https://formspree.io" method="POST">
                 <div class="inquiry-tabs">
                     <label class="tab-label">
-                        <input type="radio" name="Inquiry_Type" value="Luxury Remodeling & Construction" checked>
+                        <input type="radio" name="Inquiry_Type" value="Luxury Remodeling Consultation" checked onchange="updateServiceOptions('remodeling')">
                         <span class="tab-box">
                             <span data-lang="en">🏠 Luxury Remodeling Consultation</span>
-                            <span data-lang="kr">🏠 고급 주택·욕실 리모델링 상담</span>
+                            <span data-lang="kr">🏠 고급 리모델링 상담</span>
                         </span>
                     </label>
                     <label class="tab-label">
-                        <input type="radio" name="Inquiry_Type" value="Hanok Pavilion / Shed / Cat Tower">
+                        <input type="radio" name="Inquiry_Type" value="Hanok Pavilions & Custom Craft" onchange="updateServiceOptions('hanok')">
                         <span class="tab-box">
-                            <span data-lang="en">🏯 Hanok Pavilion, Shed &amp; Cat Tower</span>
-                            <span data-lang="kr">🏯 한옥 정자·쉐드·캣타워 제작 문의</span>
+                            <span data-lang="en">🏯 Hanok Pavilions &amp; Custom Craft</span>
+                            <span data-lang="kr">🏯 한옥 정자 및 한옥 관련 맞춤 제작</span>
                         </span>
                     </label>
                 </div>
@@ -652,11 +652,11 @@
                             <span data-lang="en">Specific Interest</span>
                             <span data-lang="kr">상세 희망 분야</span>
                         </label>
-                        <select name="Service_Detail">
-                            <option value="Whole-Home / Bathroom Remodeling">Whole-Home / Bathroom / Tile Remodeling (주택·욕실·타일 리모델링)</option>
-                            <option value="Code-Compliant Hanok Pavilion / Shed">Hanok Pavilion &amp; Garden Shed (한옥 정자 및 쉐드)</option>
-                            <option value="Gongpo Hanok Cat Tower">Bespoke Hanok Cat Tower - Gongpo (전통 공포 한옥 캣타워)</option>
-                            <option value="Custom Hanok Interior / Tea Room">Custom Hanok Interior / Tea Room (실내 다실 및 맞춤 목공)</option>
+                        <select name="Service_Detail" id="service-detail-select">
+                            <option value="Whole-Home Remodeling">Whole-Home Remodeling (주택 전체 리모델링)</option>
+                            <option value="Luxury Bathroom Remodeling">Luxury Bathroom Remodeling (욕실 리모델링)</option>
+                            <option value="Custom Tile Installation">Custom Tile Installation (맞춤형 타일 시공)</option>
+                            <option value="Interior Finishes">Interior Finishes (실내 인테리어 마감)</option>
                         </select>
                     </div>
 
@@ -691,6 +691,25 @@
                 document.body.classList.remove('lang-kr');
                 document.getElementById('btn-en').classList.add('active');
                 document.getElementById('btn-kr').classList.remove('active');
+            }
+        }
+
+        function updateServiceOptions(type) {
+            const select = document.getElementById('service-detail-select');
+            if (type === 'remodeling') {
+                select.innerHTML = `
+                    <option value="Whole-Home Remodeling">Whole-Home Remodeling (주택 전체 리모델링)</option>
+                    <option value="Luxury Bathroom Remodeling">Luxury Bathroom Remodeling (욕실 리모델링)</option>
+                    <option value="Custom Tile Installation">Custom Tile Installation (맞춤형 타일 시공)</option>
+                    <option value="Interior Finishes">Interior Finishes (실내 인테리어 마감)</option>
+                `;
+            } else {
+                select.innerHTML = `
+                    <option value="Code-Compliant Hanok Pavilion & Shed">Hanok Pavilion & Shed - Code Compliant (한옥 정자 및 쉐드 - 미국 건축코드 맞춤)</option>
+                    <option value="Traditional Wood Decking & Pyeong-sang">Traditional Wood Decking & Pyeong-sang (우물 마루 및 평상)</option>
+                    <option value="Hanok Traditional Lattice Millwork">Hanok Traditional Lattice Millwork (한옥 창살 목공)</option>
+                    <option value="Other Custom Hanok Woodwork">Other Custom Hanok Woodwork (기타 한옥 맞춤 제작)</option>
+                `;
             }
         }
     </script>
