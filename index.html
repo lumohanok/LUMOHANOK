@@ -10,7 +10,7 @@
     <style>
         @font-face {
             font-family: 'ChosunGs';
-            src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGs.woff') format('woff');
+            src: url('https://jsdelivr.net') format('woff');
             font-weight: normal;
             font-style: normal;
         }
@@ -45,7 +45,6 @@
             font-family: 'Gowun Batang', serif;
             font-weight: 700;
         }
-
         h1, h2, h3, .serif {
             font-family: 'Cormorant Garamond', serif;
             font-weight: 600;
@@ -101,8 +100,7 @@
             transition: all 0.2s;
         }
         .lang-btn.active { background: var(--accent-brown); color: #FFF; }
-
-        /* Hero Section */
+                /* Hero Section */
         .hero {
             text-align: center;
             padding: 4.5rem 10% 5rem;
@@ -170,7 +168,64 @@
             margin-bottom: 3.5rem;
         }
 
-        /* Services */
+        /* Portfolio Gallery */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .portfolio-item {
+            background: #FFF;
+            border: 1px solid rgba(184, 155, 114, 0.35);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(44, 36, 30, 0.08);
+        }
+        .portfolio-img-wrap {
+            width: 100%;
+            height: 260px;
+            background-color: var(--bg-darker);
+            overflow: hidden;
+            position: relative;
+        }
+        .portfolio-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+        .portfolio-item:hover .portfolio-img-wrap img {
+            transform: scale(1.04);
+        }
+        .portfolio-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(44, 36, 30, 0.85);
+            color: #FFF;
+            font-size: 0.72rem;
+            padding: 0.3rem 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .portfolio-info { padding: 1.8rem; }
+        .portfolio-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.6rem;
+            color: var(--accent-brown);
+        }
+        .portfolio-info p {
+            font-size: 0.92rem;
+            color: #4A3F35;
+            font-weight: 300;
+        }
+                /* Services */
         .services-bg { background-color: var(--bg-darker); }
         .services-grid {
             display: grid;
@@ -204,10 +259,10 @@
         .contact-bg { background-color: var(--text-dark); color: var(--bg-cream); text-align: center; }
         .contact-bg .section-subtitle { color: var(--border-gold); }
         .serving-areas {
-            font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+            font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
             font-size: 1.5rem;
             letter-spacing: 0.08em;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             color: var(--border-gold);
         }
         .contact-info {
@@ -215,10 +270,91 @@
             justify-content: center;
             gap: 3rem;
             flex-wrap: wrap;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             font-size: 1.1rem;
         }
         .contact-info a:hover { color: var(--border-gold); }
+
+        /* Lead Capture Form */
+        .lead-form-container {
+            max-width: 720px;
+            margin: 1.5rem auto 0;
+            background: var(--bg-cream);
+            padding: 2.5rem;
+            border: 1px solid var(--border-gold);
+            text-align: left;
+            color: var(--text-dark);
+        }
+        .inquiry-tabs {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+        }
+        .tab-label { flex: 1; cursor: pointer; }
+        .tab-label input[type="radio"] { display: none; }
+        .tab-box {
+            display: block;
+            text-align: center;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border-gold);
+            background: #FFF;
+            color: var(--text-dark);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.25s;
+        }
+        .tab-label input[type="radio"]:checked + .tab-box {
+            background: var(--accent-brown);
+            color: #FFF;
+            border-color: var(--accent-brown);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-dark);
+            letter-spacing: 0.05em;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(122, 84, 46, 0.35);
+            background: #FFF;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-brown);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: var(--accent-brown);
+            color: #FFF;
+            border: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover { background: var(--text-dark); }
+
         footer {
             background-color: #211B16;
             color: #9E8F80;
@@ -237,6 +373,9 @@
             .hero-emblem { width: 220px; }
             nav { display: none; }
             .contact-info { flex-direction: column; gap: 1rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .inquiry-tabs { flex-direction: column; }
+            .lead-form-container { padding: 1.5rem; }
         }
     </style>
 </head>
@@ -249,8 +388,9 @@
         </a>
         <div class="nav-right">
             <nav>
-                <a href="#about"><span data-lang="en">Craftsmanship</span><span data-lang="kr">대목장 소개</span></a>
+                <a href="#portfolio"><span data-lang="en">Portfolio</span><span data-lang="kr">시공 및 작품</span></a>
                 <a href="#services"><span data-lang="en">Services</span><span data-lang="kr">주요 사업</span></a>
+                <a href="#about"><span data-lang="en">Craftsmanship</span><span data-lang="kr">대목장 소개</span></a>
                 <a href="#contact"><span data-lang="en">Contact</span><span data-lang="kr">상담 문의</span></a>
             </nav>
             <div class="lang-switch notranslate" translate="no">
@@ -274,9 +414,73 @@
         </p>
         <a href="#contact" class="btn">
             <span data-lang="en">Request a Consultation</span>
-                        <span data-lang="kr">건축 및 리모델링 상담 문의</span>
+            <span data-lang="kr">건축 및 리모델링 상담 문의</span>
         </a>
     </div>
+
+    <section id="portfolio">
+        <h2 class="section-title">
+            <span data-lang="en">Signature Works</span>
+            <span data-lang="kr">시공 사례 및 한옥 작품</span>
+        </h2>
+        <p class="section-subtitle">
+            <span data-lang="en">Code-Compliant Structures, Custom Joinery &amp; Luxury Renovations</span>
+            <span data-lang="kr">미국 건축 코드 맞춤 한옥 구조물, 전통 공포 가구 및 고급 리모델링</span>
+        </p>
+
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-img-wrap">
+                    <span class="portfolio-tag">Architecture</span>
+                    <img src="hanok-pavilion.jpg" alt="Code-Compliant Hanok Pavilion and Shed">
+                </div>
+                <div class="portfolio-info">
+                    <h3>
+                        <span data-lang="en">Hanok Pavilion &amp; Garden Shed</span>
+                        <span data-lang="kr">미국 코드 맞춤 한옥 정자 및 쉐드</span>
+                    </h3>
+                    <p>
+                        <span data-lang="en">Engineered to meet Michigan snow loads and local building codes with authentic Korean roof lines and timber joinery.</span>
+                        <span data-lang="kr">미시간의 폭설 하중과 로컬 건축 규정(Building Code)을 완벽히 충족하도록 구조 설계된 전통 한옥 정자 및 쉐드입니다.</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-img-wrap">
+                    <span class="portfolio-tag">Bespoke Craft</span>
+                    <img src="hanok-cattower.jpg" alt="Hanok Cat Tower with Traditional Gongpo Bracket">
+                </div>
+                <div class="portfolio-info">
+                    <h3>
+                        <span data-lang="en">Hanok Cat Tower (Gongpo Joinery)</span>
+                        <span data-lang="kr">전통 '공포' 결구 한옥 캣타워</span>
+                    </h3>
+                    <p>
+                        <span data-lang="en">Handcrafted luxury pet architecture featuring traditional Korean Gongpo bracket systems—assembled with precision joinery and zero nails.</span>
+                        <span data-lang="kr">기둥 위 처마를 받치는 전통 공포(Gongpo) 짜맞춤 기법을 그대로 축소하여 못 없이 정교하게 제작한 프리미엄 한옥 캣타워입니다.</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-img-wrap">
+                    <span class="portfolio-tag">Remodeling</span>
+                    <img src="luxury-bathroom.jpg" alt="Luxury Bathroom and Tile Remodeling">
+                </div>
+                <div class="portfolio-info">
+                    <h3>
+                        <span data-lang="en">Luxury Bathroom &amp; Custom Tile</span>
+                        <span data-lang="kr">프리미엄 욕실 및 맞춤 타일 리모델링</span>
+                    </h3>
+                    <p>
+                        <span data-lang="en">Serene spa-inspired bathroom transformation combining natural stone, warm wood accents, and master-level tile precision.</span>
+                        <span data-lang="kr">천연석과 따뜻한 원목 포인트, 대목장의 정밀한 타일 마감 기술이 어우러진 스파 감성의 고급 욕실 리모델링 사례입니다.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <section id="services" class="services-bg">
         <h2 class="section-title">
@@ -350,7 +554,6 @@
             </div>
         </div>
     </section>
-
     <section id="about">
         <div class="about-box">
             <h2 class="section-title">
@@ -378,11 +581,11 @@
     <section id="contact" class="contact-bg">
         <h2 class="section-title">
             <span data-lang="en">Begin Your Project</span>
-            <span data-lang="kr">프로젝트 상담 시작하기</span>
+            <span data-lang="kr">상담 및 맞춤 제작 문의</span>
         </h2>
         <p class="section-subtitle">
-            <span data-lang="en">Proudly Serving Oakland County, Michigan</span>
-            <span data-lang="kr">미국 미시간주 오클랜드 카운티 전역 시공</span>
+            <span data-lang="en">Serving Oakland County, Michigan &amp; Custom Orders</span>
+            <span data-lang="kr">미시간주 오클랜드 카운티 현장 시공 및 한옥 제품 맞춤 주문</span>
         </p>
         <div class="serving-areas notranslate" translate="no">
             Troy &nbsp;•&nbsp; Birmingham &nbsp;•&nbsp; Bloomfield Hills
@@ -391,10 +594,87 @@
             <div>📞 <a href="tel:9472705385">947-270-5385</a></div>
             <div>✉️ <a href="mailto:lumohanok@gmail.com">lumohanok@gmail.com</a></div>
         </div>
-        <a href="mailto:lumohanok@gmail.com" class="btn" style="background: var(--border-gold); color: var(--text-dark); font-weight: 500;">
-            <span data-lang="en">Send an Email Inquiry</span>
-            <span data-lang="kr">이메일로 상담 문의하기</span>
-        </a>
+
+        <div class="lead-form-container">
+            <form action="https://formspree.io/f/xoewjkna" method="POST">
+                <div class="inquiry-tabs">
+                    <label class="tab-label">
+                        <input type="radio" name="Inquiry_Type" value="Luxury Remodeling & Construction" checked>
+                        <span class="tab-box">
+                            <span data-lang="en">🏠 Luxury Remodeling Consultation</span>
+                            <span data-lang="kr">🏠 고급 주택·욕실 리모델링 상담</span>
+                        </span>
+                    </label>
+                    <label class="tab-label">
+                        <input type="radio" name="Inquiry_Type" value="Hanok Pavilion / Shed / Cat Tower">
+                        <span class="tab-box">
+                            <span data-lang="en">🏯 Hanok Pavilion, Shed &amp; Cat Tower</span>
+                            <span data-lang="kr">🏯 한옥 정자·쉐드·캣타워 제작 문의</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>
+                            <span data-lang="en">Full Name *</span>
+                            <span data-lang="kr">성함 *</span>
+                        </label>
+                        <input type="text" name="Name" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span data-lang="en">Phone Number *</span>
+                            <span data-lang="kr">연락처 (전화번호) *</span>
+                        </label>
+                        <input type="tel" name="Phone" required placeholder="248-000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span data-lang="en">Email Address *</span>
+                            <span data-lang="kr">이메일 주소 *</span>
+                        </label>
+                        <input type="email" name="Email" required placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span data-lang="en">City / Location</span>
+                            <span data-lang="kr">거주 도시 (예: Troy, Birmingham)</span>
+                        </label>
+                        <input type="text" name="City" placeholder="Troy, MI">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>
+                            <span data-lang="en">Specific Interest</span>
+                            <span data-lang="kr">상세 희망 분야</span>
+                        </label>
+                        <select name="Service_Detail">
+                            <option value="Whole-Home / Bathroom Remodeling">Whole-Home / Bathroom / Tile Remodeling (주택·욕실·타일 리모델링)</option>
+                            <option value="Code-Compliant Hanok Pavilion / Shed">Hanok Pavilion &amp; Garden Shed (한옥 정자 및 쉐드)</option>
+                            <option value="Gongpo Hanok Cat Tower">Bespoke Hanok Cat Tower - Gongpo (전통 공포 한옥 캣타워)</option>
+                            <option value="Custom Hanok Interior / Tea Room">Custom Hanok Interior / Tea Room (실내 다실 및 맞춤 목공)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>
+                            <span data-lang="en">Project Details &amp; Timeline</span>
+                            <span data-lang="kr">문의 내용 및 희망 일정</span>
+                        </label>
+                        <textarea name="Message" rows="4" placeholder="Tell us about your project vision, approximate size, or preferred timeline..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span data-lang="en">Request Free Consultation</span>
+                    <span data-lang="kr">무료 상담 및 견적 신청하기</span>
+                </button>
+            </form>
+        </div>
     </section>
 
     <footer>
